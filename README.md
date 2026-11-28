@@ -215,6 +215,24 @@ if (!opened) showSomethingWentWrong();
   `confirm: false` to skip it.
 - Not yet tried on a watch (2026-11-10).
 
+## Headset detection
+
+`SizzleWearable.audioOutput` says whether a headset is connected for media
+audio, so a game can stay off the watch's speaker:
+
+```dart
+bool headset = SizzleWearable.audioOutput.headset; // read at attach()
+SizzleWearable.audioOutput.listen(onChanged: (bool on) => headset = on);
+```
+
+- A headset is an output only the wearer hears: Bluetooth media (A2DP),
+  Bluetooth LE audio, a hearing aid, and on a phone a wired or USB headset.
+  Bluetooth SCO, the call channel, is not counted, because a headset with only
+  SCO does not play media.
+- Android moves media to the speaker as soon as a headset drops, so act on the
+  callback at once.
+- Off Android `isSupported` is false and `headset` is always false.
+
 ## Out of scope
 
 **Complications and tiles.** `ComplicationDataSourceService` and `TileService`

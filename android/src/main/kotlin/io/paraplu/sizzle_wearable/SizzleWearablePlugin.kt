@@ -48,6 +48,8 @@ class SizzleWearablePlugin :
     private var applicationContext: Context? = null
     private var haptics: Haptics? = null
     private var openOnPhone: OpenOnPhone? = null
+    private var audioOutput: AudioOutput? = null
+    private lateinit var audioOutputChannel: EventChannel
     private var activity: Activity? = null
     private var rotarySink: EventChannel.EventSink? = null
     private lateinit var ambientChannel: EventChannel
@@ -260,6 +262,11 @@ class SizzleWearablePlugin :
         applicationContext = binding.applicationContext
         haptics = Haptics(binding.applicationContext)
         openOnPhone = OpenOnPhone(binding.applicationContext)
+        val output = AudioOutput(binding.applicationContext)
+        audioOutput = output
+        audioOutputChannel =
+            EventChannel(binding.binaryMessenger, "sizzle_wearable/audio_output")
+        audioOutputChannel.setStreamHandler(output)
         methodChannel = MethodChannel(binding.binaryMessenger, "sizzle_wearable")
         methodChannel.setMethodCallHandler(this)
         rotaryChannel = EventChannel(binding.binaryMessenger, "sizzle_wearable/rotary")
@@ -278,6 +285,9 @@ class SizzleWearablePlugin :
         ambientChannel.setStreamHandler(null)
         powerStreamHandler.onCancel(null)
         powerChannel.setStreamHandler(null)
+        audioOutput?.onCancel(null)
+        audioOutputChannel.setStreamHandler(null)
+        audioOutput = null
         haptics?.cancel()
         haptics?.dispose()
         haptics = null
@@ -373,6 +383,7 @@ class SizzleWearablePlugin :
             )
             "rotaryDiagnostics" -> result.success(rotaryDiagnostics())
             "audioProperties" -> result.success(audioProperties())
+            "headsetConnected" -> result.success(audioOutput?.headset() ?: false)
             "displayInfo" -> result.success(displayInfo())
             "deviceInfo" -> result.success(deviceInfo())
             "setKeepScreenOn" -> {
