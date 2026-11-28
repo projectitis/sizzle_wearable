@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:sizzle/sizzle.dart';
 
 import 'ambient.dart';
+import 'audio_output.dart';
 import 'display.dart';
 import 'frame_rate_provider.dart';
 import 'haptics.dart';
@@ -47,6 +48,10 @@ class SizzleWearable {
   static final Rotary _rotary = Rotary(_rotaryEvents);
   static final WearableDisplay _display = WearableDisplay(_methods);
   static final Haptics _haptics = Haptics(_methods);
+  static final AudioOutput _audioOutput = AudioOutput(
+    _methods,
+    const EventChannel('sizzle_wearable/audio_output'),
+  );
   static final WearableFrameRateProvider _frameRate =
       WearableFrameRateProvider(_methods);
   static final AmbientWearProvider _ambient =
@@ -147,6 +152,12 @@ class SizzleWearable {
   /// Android every call does nothing.
   static Haptics get haptics => _haptics;
 
+  /// Whether a headset is connected for media audio. See [AudioOutput].
+  ///
+  /// Like [haptics], asked on any Android device, so a phone build answers
+  /// too. Off Android it reports no headset and is not supported.
+  static AudioOutput get audioOutput => _audioOutput;
+
   /// Open the web page [url] on the phone paired with this watch, and report
   /// whether the phone accepted it.
   ///
@@ -195,6 +206,7 @@ class SizzleWearable {
 
     // Asked whether or not this is a watch: see [haptics].
     await _haptics.info();
+    await _audioOutput.refresh();
 
     if (_isSupported) {
       _frameRate.supported = true;
@@ -214,6 +226,7 @@ class SizzleWearable {
     if (!_attached) return;
     await _rotary.dispose();
     _ambient.cancel();
+    _audioOutput.cancel();
     // Clear by identity: a second game may have installed its own.
     if (identical(Device.hwFrameRateProvider, _frameRate)) {
       Device.hwFrameRateProvider = null;

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **`SizzleWearable.audioOutput`** (2026-11-28): whether a headset is
+  connected for media audio (`headset`, read at `attach()`), and `listen` for
+  each connect and disconnect, from an `AudioDeviceCallback`. Counts Bluetooth
+  A2DP and LE audio, hearing aids, and wired and USB headsets; not SCO. See the
+  README's *Headset detection* section.
 - **`SizzleWearable.openOnPhone(url)`** (2026-11-10): opens a web page on the
   paired phone through `RemoteActivityHelper`, and returns whether the phone
   accepted it. On success it plays Wear OS's "open on phone" animation unless

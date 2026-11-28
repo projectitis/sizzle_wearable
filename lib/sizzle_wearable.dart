@@ -4,6 +4,7 @@
 library;
 
 export 'src/ambient.dart';
+export 'src/audio_output.dart';
 export 'src/display.dart';
 export 'src/frame_rate_provider.dart';
 export 'src/haptics.dart';
