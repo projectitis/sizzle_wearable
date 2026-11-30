@@ -168,8 +168,7 @@ class RotaryDiagnostics {
       revolutions == 0 ? null : rawScrollTotal.abs() / revolutions;
 
   @override
-  String toString() =>
-      'RotaryDiagnostics(events: $events, samples: $samples, '
+  String toString() => 'RotaryDiagnostics(events: $events, samples: $samples, '
       'maxHistorySamples: $maxHistorySamples, rawScrollTotal: $rawScrollTotal, '
       'radiansTotal: $radiansTotal, lastScroll: $lastScroll, '
       'maxAbsScrollPerEvent: $maxAbsScrollPerEvent, resolution: $resolution, '
@@ -452,8 +451,7 @@ class Rotary {
     // the distinction that matters when the question is whether events are
     // being dropped.
     final double nowMs =
-        _asDouble(raw['eventTimeMs']) ??
-        _since.elapsedMicroseconds / 1000.0;
+        _asDouble(raw['eventTimeMs']) ?? _since.elapsedMicroseconds / 1000.0;
     _windowMs.add(nowMs);
     _windowRadians.add(radians);
     while (_windowMs.length > 1 && nowMs - _windowMs.first > _rateWindowMs) {
@@ -475,9 +473,8 @@ class Rotary {
 
   /// What the hardware has reported since the last [resetDiagnostics].
   RotaryDiagnostics get diagnostics {
-    final double spanMs = _windowMs.length < 2
-        ? 0.0
-        : _windowMs.last - _windowMs.first;
+    final double spanMs =
+        _windowMs.length < 2 ? 0.0 : _windowMs.last - _windowMs.first;
     return RotaryDiagnostics(
       events: _events,
       samples: _samples,

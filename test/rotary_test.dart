@@ -14,15 +14,16 @@ Map<String, Object> _event(
   int deviceId = 8,
   String? deviceName,
   int eventTimeMs = 0,
-}) => <String, Object>{
-  'scroll': scroll,
-  'deviceId': deviceId,
-  'samples': samples,
-  'eventTimeMs': eventTimeMs,
-  if (resolution != null) 'resolution': resolution,
-  if (scrollFactor != null) 'scrollFactor': scrollFactor,
-  if (deviceName != null) 'deviceName': deviceName,
-};
+}) =>
+    <String, Object>{
+      'scroll': scroll,
+      'deviceId': deviceId,
+      'samples': samples,
+      'eventTimeMs': eventTimeMs,
+      if (resolution != null) 'resolution': resolution,
+      if (scrollFactor != null) 'scrollFactor': scrollFactor,
+      if (deviceName != null) 'deviceName': deviceName,
+    };
 
 Rotary _rotary() => Rotary(const EventChannel('test/rotary'));
 
@@ -81,7 +82,8 @@ void main() {
     test('the same rotation accumulates the same however fast it arrives', () {
       // One drain, as if the whole turn landed inside a single frame.
       final Rotary fast = _rotary();
-      final double inOneStep = _accumulate(fast, 30.0, 30, res: galaxyResolution);
+      final double inOneStep =
+          _accumulate(fast, 30.0, 30, res: galaxyResolution);
 
       // Sixty drains, as if it were spread over a second of frames.
       final Rotary slow = _rotary();
@@ -210,7 +212,8 @@ void main() {
     test('direction and radians never disagree', () async {
       final Rotary rotary = _rotary();
       final List<RotaryEvent> seen = <RotaryEvent>[];
-      final StreamSubscription<RotaryEvent> sub = rotary.events.listen(seen.add);
+      final StreamSubscription<RotaryEvent> sub =
+          rotary.events.listen(seen.add);
 
       const List<double> scrolls = <double>[1.0, -1.0, 0.25, -8.0];
       for (final double scroll in scrolls) {
@@ -405,18 +408,17 @@ void main() {
       final Rotary rotary = Rotary(const EventChannel(channel))
         ..radiansPerScrollUnit = 0.1;
 
-      TestDefaultBinaryMessengerBinding
-          .instance
-          .defaultBinaryMessenger
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockStreamHandler(
-            const EventChannel(channel),
-            _StubStream(<Object>[
-              _event(2.0, resolution: 4.0, deviceName: 'crown'),
-            ]),
-          );
+        const EventChannel(channel),
+        _StubStream(<Object>[
+          _event(2.0, resolution: 4.0, deviceName: 'crown'),
+        ]),
+      );
 
       final List<RotaryEvent> seen = <RotaryEvent>[];
-      final StreamSubscription<RotaryEvent> sub = rotary.events.listen(seen.add);
+      final StreamSubscription<RotaryEvent> sub =
+          rotary.events.listen(seen.add);
       // The payload crosses the mock messenger, so a microtask is not enough -
       // it has to go out through the codec and come back.
       await _drainMicrotasks();
