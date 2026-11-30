@@ -1,6 +1,10 @@
 # Matches the sizzle engine's analysis setup so the two packages share one
 # style. See sizzle/analysis_options.yaml.
 
+analyzer:
+  exclude:
+    - build/**
+    - android/**
 include: package:lints/recommended.yaml
 
 linter:

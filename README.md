@@ -11,7 +11,7 @@ so the engine picks them up automatically.
 
 > **Device reference:** measured per-device behaviour, and the development
 > rules that follow from it, live in
-> `D:/Paraplu/research/wearos-comparison.html`. Wear devices that look
+> `/Volumes/Data/Paraplu/research/wearos-comparison.html`. Wear devices that look
 > identical on paper behave differently — audio buffer sizes, rotary
 > direction, refresh-rate honour and battery-saver signals all vary. Check
 > there before assuming anything about hardware.
